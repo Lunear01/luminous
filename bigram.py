@@ -49,7 +49,10 @@ def avg_loss(prob: np.ndarray, encoded: list[int]) -> float:
     total = 0 
     count = 0
 
-    for i in range(len(encoded)):
-        np.log(prob[i])
+    for i in range(len(encoded) - 1):
+        curr_ID = encoded[i]
+        next_ID = encoded[i+1]
+        total += np.log(prob[curr_ID, next_ID]) * -1
+        count += 1
 
-    return total/count
+    return total / count

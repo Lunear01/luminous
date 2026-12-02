@@ -3,22 +3,23 @@ import bigram
 import numpy as np
 
 def main(): 
-    vocab = tokenizer.vocabulary("data/tiny_shakespeare.txt")
-    # enc = tokenizer.encode("hello world", vocab[0])
-    # dec = tokenizer.decode(enc, vocab[1])
+    with open("data/tiny_shakespeare.txt", encoding="utf-8") as f:
+        full_text = f.read()
 
-    # for c, tok in vocab[0].items(): print(c + " " + str(tok))
+    with open("data/80%t_s.txt", encoding="utf-8") as f:
+        train_data = f.read()
 
-    # for i in enc: print(i)
+    with open("data/20%t_s.txt", encoding="utf-8") as f:
+        eval_data = f.read()
 
-    # array = bigram.create_empty_gram(3)
-    # print(array)
+    vocab = tokenizer.vocabulary(full_text)
 
-    # bigram.frequency_counting(array, "aba", {"a": 0, "b": 1})
+    prob_train = bigram.bigram_probability(train_data, vocab[0])
+    enc_new = tokenizer.encode(eval_data, vocab[0])
+    enc_trained = tokenizer.encode(train_data, vocab[0])
 
-    # print(array)
-
-    bigram.run_bigram("data/tiny_shakespeare.txt", "hello", 10)
+    print(bigram.avg_loss(prob_train, enc_new))
+    print(bigram.avg_loss(prob_train, enc_trained))
 
 if __name__ == "__main__":
     main()
