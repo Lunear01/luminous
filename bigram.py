@@ -44,3 +44,12 @@ def run_bigram(dataset_path: str, seed: str, loops: int) -> None:
     # Output the decoded string
     print(tokenizer.decode(out, vocabulary[1]))
     return
+
+def avg_loss(prob: np.ndarray, encoded: list[int]) -> float:
+    total = 0 
+    count = 0
+
+    for i in range(len(encoded)):
+        np.log(prob[i])
+
+    return total/count
