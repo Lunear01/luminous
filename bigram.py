@@ -1,7 +1,7 @@
 import numpy as np
 import tokenizer
 
-def bigram_probability(data: str, vocabulary: dict[str, int]) -> np.ndarray:
+def bigram_frequency(data: str, vocabulary: dict[str, int]) -> np.ndarray:
     # Initialize V x V size matrix with 0
     matrix = np.zeros((len(vocabulary), len(vocabulary))) 
 
@@ -14,9 +14,11 @@ def bigram_probability(data: str, vocabulary: dict[str, int]) -> np.ndarray:
 
     #Smooth the matrix to prevent probability of zero
     matrix += 1
+    return matrix
 
+def bigram_probability(freq_matrix: np.ndarray) -> np.ndarray:
     # Return the probabilities of based on the frequencies
-    return matrix / np.sum(matrix, axis=1, keepdims=True)
+    return freq_matrix / np.sum(freq_matrix, axis=1, keepdims=True)
 
 
 def run_bigram(dataset_path: str, seed: str, loops: int) -> None:
@@ -27,9 +29,10 @@ def run_bigram(dataset_path: str, seed: str, loops: int) -> None:
 
     # Generate vocabulary based on dataset text
     vocabulary = tokenizer.vocabulary(text)
+    freq_matrix = bigram_frequency(text, vocabulary[0])
 
     # Calculate the bigram probability
-    probs = bigram_probability(text, vocabulary[0])
+    probs = bigram_probability(freq_matrix)
 
     # Tokenize seed
     out = tokenizer.encode(seed, vocabulary[0])
@@ -56,3 +59,13 @@ def avg_loss(prob: np.ndarray, encoded: list[int]) -> float:
         count += 1
 
     return total / count
+
+def softmax_probability(freq_matrix: np.ndarray) -> np.ndarray:
+
+    # Subtract the largest in the row
+    freq_matrix = freq_matrix - np.max(freq_matrix, axis=1, keepdims=True)
+
+    exp_rows = np.exp(freq_matrix)
+    total = np.sum(exp_rows, axis=1, keepdims=True)
+
+    return exp_rows / total
