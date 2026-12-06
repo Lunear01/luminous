@@ -30,8 +30,22 @@ def main():
 
 
     # Run bigram
-    bigram.run_bigram("data/tiny_shakespeare.txt", "hellow", 1000)
+    # bigram.run_bigram("data/tiny_shakespeare.txt", "hellow", 1000)
 
+    # softmax cross verification with original log probability
+    # with open("data/tiny_shakespeare.txt", encoding="utf-8") as f:
+    #     full_text = f.read()
+
+    # vocab = tokenizer.vocabulary(full_text)
+
+    # count = bigram.bigram_frequency(full_text, vocab.char_to_id)
+    # prob = bigram.bigram_probability(count)
+
+    # logits = np.log(count)
+    # soft_max_log_prob = bigram.softmax_probability(logits)
+
+    # print(np.allclose(prob, soft_max_log_prob)) 
+    
     return 
 
 
