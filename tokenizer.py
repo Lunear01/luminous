@@ -1,4 +1,10 @@
-def vocabulary(data: str) -> list[dict[str, int], dict[int, str]]:
+from typing import NamedTuple
+
+class Vocabulary(NamedTuple):
+    char_to_id: dict[str, int]
+    id_to_char: dict[int, str]
+
+def vocabulary(data: str) -> Vocabulary:
     """
     Generate a vocabulary based on dataset.
 
@@ -16,18 +22,18 @@ def vocabulary(data: str) -> list[dict[str, int], dict[int, str]]:
     result = sorted (list(result))
 
     # Builds the vocabulary with input: unique token
-    data_to_token = {}
+    char_to_id = {}
     for i in range (len(result)):
-        data_to_token[result[i]] = i
+        char_to_id[result[i]] = i
 
     # Builds the vocab with unique token: input
 
-    token_to_data = {} 
+    id_to_char = {} 
 
     for i in range (len(result)):
-        token_to_data[i] = result[i]
+        id_to_char[i] = result[i]
 
-    return data_to_token, token_to_data
+    return Vocabulary(char_to_id, id_to_char)
 
 def encode (data: str, data_to_token: dict[str, int]) -> list[int]:
     tokens = [data_to_token[c] for c in data]

@@ -28,7 +28,9 @@ def run_bigram(dataset_path: str, seed: str, num_chars: int) -> None:
         text = f.read()
 
     # Generate vocabulary based on dataset text
-    char_to_id, id_to_char = tokenizer.vocabulary(text)
+    vocab = tokenizer.vocabulary(text)
+
+    char_to_id, id_to_char = vocab.char_to_id, vocab.id_to_char
     counts = bigram_frequency(text, char_to_id)
 
     # Calculate the bigram probability

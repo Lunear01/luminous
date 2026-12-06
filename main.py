@@ -16,9 +16,9 @@ def main():
 
     # vocab = tokenizer.vocabulary(full_text)
 
-    # prob_train = bigram.bigram_probability(train_data, vocab[0])
-    # enc_new = tokenizer.encode(eval_data, vocab[0])
-    # enc_trained = tokenizer.encode(train_data, vocab[0])
+    # prob_train = bigram.bigram_probability(train_data, vocab.char_to_id)
+    # enc_new = tokenizer.encode(eval_data, vocab.char_to_id)
+    # enc_trained = tokenizer.encode(train_data, vocab.char_to_id)
 
     # print(bigram.avg_loss(prob_train, enc_new))
     # print(bigram.avg_loss(prob_train, enc_trained))
