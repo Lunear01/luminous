@@ -3,6 +3,7 @@ from typing import NamedTuple
 class Vocabulary(NamedTuple):
     char_to_id: dict[str, int]
     id_to_char: dict[int, str]
+    vocab_size: int
 
 def vocabulary(data: str) -> Vocabulary:
     """
@@ -33,7 +34,7 @@ def vocabulary(data: str) -> Vocabulary:
     for i in range (len(result)):
         id_to_char[i] = result[i]
 
-    return Vocabulary(char_to_id, id_to_char)
+    return Vocabulary(char_to_id, id_to_char, vocab_size=len(char_to_id))
 
 def encode (data: str, data_to_token: dict[str, int]) -> list[int]:
     tokens = [data_to_token[c] for c in data]

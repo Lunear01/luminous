@@ -45,6 +45,16 @@ def main():
     # soft_max_log_prob = bigram.softmax_probability(logits)
 
     # print(np.allclose(prob, soft_max_log_prob)) 
+
+    # See loss on random prob
+    with open("data/tiny_shakespeare.txt", encoding="utf-8") as f:
+        text = f.read()
+
+    vocab = tokenizer.vocabulary("abbbabablkjdjjfieodfijodm,cznvooisejf")
+    rand_logit = bigram.random_logits(vocab.vocab_size)
+    softmaxxed = bigram.softmax_probability(rand_logit)
+    avg_loss = bigram.avg_loss(softmaxxed, tokenizer.encode("abbbabablkjdjjfieodfijodm,cznvooisejf", vocab.char_to_id))
+    print(avg_loss)
     
     return 
 

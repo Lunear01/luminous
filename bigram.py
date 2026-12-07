@@ -1,6 +1,9 @@
 import numpy as np
 import tokenizer
 
+def random_logits(vocab_size: int) -> np.ndarray:
+    return np.random.rand(vocab_size, vocab_size)
+
 def bigram_frequency(data: str, char_to_id: dict[str, int]) -> np.ndarray:
     # Initialize V x V size matrix with 0
     counts = np.zeros((len(char_to_id), len(char_to_id)))
@@ -64,7 +67,7 @@ def avg_loss(probs: np.ndarray, token_ids: list[int]) -> float:
 
 def softmax_probability(logits: np.ndarray) -> np.ndarray:
 
-    # Subtract the largest in the row
+    # Subtract the largest in the row make it more stable
     shifted = logits - np.max(logits, axis=1, keepdims=True)
 
     exp_logits = np.exp(shifted)
